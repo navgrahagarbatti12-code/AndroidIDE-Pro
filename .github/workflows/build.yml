@@ -37,7 +37,7 @@ env:
 
   # Build configuration
   BUILD_JAVA_VERSION: '17'
-  BUILD_JAVA_DIST: 'adopt'
+  BUILD_JAVA_DIST: 'temurin'
   BUILD_IS_RELEASE: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/release/**' }}
   ReleaseAndroidIDE: ${{ github.ref == 'refs/heads/main' }}
 
@@ -58,6 +58,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -112,6 +118,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -148,6 +160,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -193,6 +211,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -246,6 +270,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -303,6 +333,12 @@ jobs:
         with:
           submodules: 'recursive'
           fetch-depth: 0
+      - name: Fetch logback-android (submodule fallback)
+        run: |
+          if [ -z "$(ls -A composite-builds/external/logback-android 2>/dev/null)" ]; then
+            rm -rf composite-builds/external/logback-android
+            git clone --depth 1 https://github.com/AndroidIDEOfficial/logback-android composite-builds/external/logback-android
+          fi
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
